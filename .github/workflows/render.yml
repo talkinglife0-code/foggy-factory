@@ -1,0 +1,23 @@
+name: Foggy Video Factory
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: choco install ffmpeg -y
+
+      - name: Run batch
+        run: foggypc.bat
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: foggy-video
+          path: output/*.mp4
